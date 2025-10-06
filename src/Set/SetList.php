@@ -1,6 +1,8 @@
-<?php declare(strict_types=1);
+<?php
 
-namespace Lmc\CodingStandard\Set;
+declare(strict_types=1);
+
+namespace AlmaOss\CodingStandard\Set;
 
 class SetList
 {

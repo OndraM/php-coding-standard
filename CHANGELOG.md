@@ -6,6 +6,10 @@
 
 ## Unreleased
 
+## 5.0.0 - TBD
+- **BC break:** Change namespace from `Lmc\CodingStandard` to `AlmaOss\CodingStandard`. See [UPGRADE-5.0.md](UPGRADE-5.0.md) for step-by-step upgrade howto.
+- **BC break:** Remove skip of `BlankLineAfterOpeningTagFixer` to be PSR-12 compliant. A blank line after the opening PHP tag is now required.
+
 ## 4.2.0 - 2025-02-28
 - Rename the package from "Alma Career Czechia Standard for PHP" to more broad "Alma Career Coding Standard for PHP". 🎉
 - Change composer package name to `almacareer/coding-standard`. Previous `lmc/coding-standard` is now deprecated.

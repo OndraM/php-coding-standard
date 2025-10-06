@@ -1,16 +1,19 @@
-<?php declare(strict_types=1);
+<?php
 
-namespace Lmc\CodingStandard\Sniffs\Naming;
+declare(strict_types=1);
 
-use Lmc\CodingStandard\Sniffs\AbstractSniffTestCase;
+namespace AlmaOss\CodingStandard\Sniffs\Naming;
+
+use AlmaOss\CodingStandard\Sniffs\AbstractSniffTestCase;
 
 class InterfaceNameSniffTest extends AbstractSniffTestCase
 {
     /**
-     * @test
      * @dataProvider provideFixtures
+     *
+     * @param array<int, string> $expectedErrors
      */
-    public function shouldFixCode(string $fixtureFile, array $expectedErrors): void
+    public function testShouldFixCode(string $fixtureFile, array $expectedErrors): void
     {
         $sniff = $this->applyFixturesToSniff($fixtureFile);
         $sniff->process();
@@ -21,14 +24,14 @@ class InterfaceNameSniffTest extends AbstractSniffTestCase
     }
 
     /**
-     * @return array[]
+     * @return array<string, array{string, array<int, string>}>
      */
-    public function provideFixtures(): array
+    public static function provideFixtures(): array
     {
         return [
             'wrongly named' => [
                 __DIR__ . '/Fixtures/InterfaceNameSniffTest.wrong.php.inc',
-                [3 => 'Interface should have suffix "Interface".'],
+                [5 => 'Interface should have suffix "Interface".'],
             ],
             'properly named' => [__DIR__ . '/Fixtures/InterfaceNameSniffTest.correct.php.inc', []],
         ];

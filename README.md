@@ -12,12 +12,15 @@ We use [EasyCodingStandard][ecs] to define and execute checks created for both [
 ## Switching from lmc/coding-standard
 
 The package `almacareer/coding-standard` is 1:1 replacement for the previous deprecated `lmc/coding-standard` package.
+
+⚠️ **Note:** Starting from version 5.0.0, the namespace has changed from `Lmc\CodingStandard` to `AlmaOss\CodingStandard`. See [UPGRADE-5.0.md](UPGRADE-5.0.md) for detailed upgrade instructions.
+
 To change the package, you only need to do the following changes in your project:
 
 ### 1. Update dependency in composer.json
 ```diff
 -        "lmc/coding-standard": "^4.1",
-+        "almacareer/coding-standard": "^4.2",
++        "almacareer/coding-standard": "^5.0",
 ```
 
 And then run `composer update`.
@@ -30,7 +33,7 @@ You can also use `SetList::ALMACAREER` instead of explicitly specifying path to 
     ->withSets(
         [
 -            __DIR__ . '/vendor/lmc-eu/coding-standard/ecs.php',
-+            \Lmc\CodingStandard\Set\SetList::ALMACAREER,
++            \AlmaOss\CodingStandard\Set\SetList::ALMACAREER,
         ]
     );
 ```
@@ -46,9 +49,11 @@ composer require --dev almacareer/coding-standard
 1. Create `ecs.php` file in the root directory of your project and import the code-style rules:
 
 ```php
-<?php declare(strict_types=1);
+<?php
 
-use Lmc\CodingStandard\Set\SetList;
+declare(strict_types=1);
+
+use AlmaOss\CodingStandard\Set\SetList;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 
 return ECSConfig::configure()
@@ -92,9 +97,11 @@ If needed, you can also override any default settings.
 Below find examples of some more opinionated checks you may want to add depending on your needs:
 
 ```php
-<?php declare(strict_types=1);
+<?php
 
-use Lmc\CodingStandard\Set\SetList;
+declare(strict_types=1);
+
+use AlmaOss\CodingStandard\Set\SetList;
 use PHP_CodeSniffer\Standards\Generic\Sniffs\Files\LineLengthSniff;
 use PhpCsFixer\Fixer\PhpUnit\PhpUnitTestAnnotationFixer;
 use Symplify\EasyCodingStandard\Config\ECSConfig;
@@ -133,7 +140,9 @@ See [EasyCodingStandard docs][ecs-docs] for more configuration options.
 You can configure your `ecs.php` file to entirely skip some files, disable specific checks, or suppress specific errors.
 
 ```php
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 use PHP_CodeSniffer\Standards\Generic\Sniffs\PHP\ForbiddenFunctionsSniff;
 use PHP_CodeSniffer\Standards\Squiz\Sniffs\Arrays\ArrayDeclarationSniff;

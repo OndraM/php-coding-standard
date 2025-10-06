@@ -1,6 +1,8 @@
-<?php declare(strict_types=1);
+<?php
 
-namespace Lmc\CodingStandard\Sniffs;
+declare(strict_types=1);
+
+namespace AlmaOss\CodingStandard\Sniffs;
 
 use PHP_CodeSniffer\Config;
 use PHP_CodeSniffer\Files\LocalFile;
@@ -25,15 +27,21 @@ abstract class AbstractSniffTestCase extends TestCase
 
     /**
      * @param array<int, string> $expectedErrors
-     * @param array<int, array> $actualErrors
+     * @param array<int, array<int, array<string, mixed>>> $actualErrors
      */
     protected function assertErrors(array $expectedErrors, array $actualErrors): void
     {
         $actualLinesToErrorsMap = [];
         foreach ($actualErrors as $line => $error) {
             $error = reset($error);
-            $errorMessage = reset($error)['message'];
-            $actualLinesToErrorsMap[$line] = $errorMessage;
+            if ($error === false) {
+                continue;
+            }
+            $errorMessage = reset($error);
+            if (!is_array($errorMessage) || !isset($errorMessage['message'])) {
+                continue;
+            }
+            $actualLinesToErrorsMap[$line] = $errorMessage['message'];
         }
 
         $this->assertSame($expectedErrors, $actualLinesToErrorsMap);

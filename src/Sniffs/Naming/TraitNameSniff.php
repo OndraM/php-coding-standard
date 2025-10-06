@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 /*
  * Originally part of https://github.com/symplify/symplify
@@ -26,7 +28,7 @@
  * SOFTWARE.
  */
 
-namespace Lmc\CodingStandard\Sniffs\Naming;
+namespace AlmaOss\CodingStandard\Sniffs\Naming;
 
 use PHP_CodeSniffer\Files\File;
 use PHP_CodeSniffer\Sniffs\Sniff;

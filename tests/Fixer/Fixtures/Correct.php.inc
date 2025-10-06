@@ -1,6 +1,8 @@
-<?php declare(strict_types=1);
+<?php
 
-namespace Lmc\CodingStandard\Fixer\Fixtures;
+declare(strict_types=1);
+
+namespace AlmaOss\CodingStandard\Fixer\Fixtures;
 
 class Correct
 {

@@ -1,6 +1,8 @@
-<?php declare(strict_types=1);
+<?php
 
-use Lmc\CodingStandard\Set\SetList;
+declare(strict_types=1);
+
+use AlmaOss\CodingStandard\Set\SetList;
 use PHP_CodeSniffer\Standards\Generic\Sniffs\PHP\ForbiddenFunctionsSniff;
 use PhpCsFixer\Fixer\ClassNotation\ClassAttributesSeparationFixer;
 use PhpCsFixer\Fixer\PhpUnit\PhpUnitTestAnnotationFixer;
@@ -18,7 +20,7 @@ return ECSConfig::configure()
             SetList::ALMACAREER,
         ],
     )
-    ->withConfiguredRule(PhpUnitTestAnnotationFixer::class, ['style' => 'annotation'])
+    ->withConfiguredRule(PhpUnitTestAnnotationFixer::class, ['style' => 'prefix'])
     ->withConfiguredRule(
         LineLengthFixer::class,
         ['line_length' => 120, 'break_long_lines' => true, 'inline_short_lines' => false],
